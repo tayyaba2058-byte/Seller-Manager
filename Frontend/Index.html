@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Manager - Naya Order</title>
+</head>
+<body>
+    <h1>Seller Manager</h1>
+    <h2>Naya Order Add Karo</h2>
+    <hr>
+
+    <form>
+        <!-- Customer Info -->
+        <h3>Customer ki info</h3>
+        <label for="customer-name">Customer ka naam:</label>
+        <br>
+        <input id="customer-name" name="customer-name" type="text" placeholder="jaise: Ali Ahmed">
+        <br><br>
+
+        <label for="customer-phone">Phone Number:</label>
+        <br>
+        <input id="customer-phone" name="customer-phone" type="text" placeholder="03XX-XXXXXX">
+        <br><br>
+
+        <!-- Order Info -->
+        <h3>Order ki Info</h3>
+        <label for="product">Product:</label>
+        <br>
+        <select id="product" name="product">
+            <option value="">--Product chuno --</option>
+            <option value="shirt">shirt</option>
+            <option value="shoes">shoes</option>
+            <option value="bag">bag</option>
+        </select>
+        <br><br>
+
+        <label for="quantity">Quantity:</label>
+        <br>
+        <input id="quantity" name="quantity" type="number" placeholder="1" min="1">
+        <br><br>
+
+        <label for="price">Price (Rs.):</label>
+        <br>
+        <input id="price" name="price" type="number" placeholder="500">
+        <br><br>
+
+        <!-- Order Status -->
+        <label for="status">Order Status:</label>
+        <br>
+        <select id="status" name="status">
+            <option value="pending">pending</option>
+            <option value="confirmed">confirmed</option>
+            <option value="shipped">shipped</option>
+            <option value="delivered">delivered</option>
+        </select>
+        <br><br>
+
+        <!-- Notes -->
+        <label for="notes">Notes (optional):</label>
+        <br>
+        <textarea id="notes" name="notes" placeholder="Koi special instruction..." rows="3" cols="40"></textarea>
+        <br><br>
+
+        <!-- Buttons -->
+        <button type="submit">Order save karo</button>
+        <button type="reset">Clear karo</button>
+    </form>
+</body>
+</html>
