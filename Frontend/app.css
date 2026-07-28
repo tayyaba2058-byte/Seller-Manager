@@ -1,0 +1,32 @@
+h2{
+    color: white;
+}
+body{
+    font-size: 20px;
+    padding: 10px;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    background-image: image-set(url(download.jpg));
+}
+textarea{
+    grid-area: auto;
+    line-gap-override: 5px;
+    width: 900px;
+    height: 150px;
+    color: white;
+}
+p{
+    font-size: small;
+    color: white;
+}
+h1{
+    padding-left: 300px;
+    padding-top: 0mm;
+    color: white;
+}
+button{
+    width: 140px;
+    height: 40px;
+    color: black;
+    font-size: x-large;
+}
