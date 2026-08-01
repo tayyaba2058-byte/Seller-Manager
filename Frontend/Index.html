@@ -7,83 +7,123 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Seller Manager</h1>
-    <h2>Naya Order Add Karo</h2>
-    <hr>
-<div id ="message-box" class="message">
-    Seller Manager mein kush Amdeed !
-</div>
-<div class="demo-section">
-    <h3>JS Demo</h3>
-    <input type="text" id="customer-name"
-    placeholder="Customer Ka naam likho">
-    <button id="greet-btn" class="btn-primary">
-        Greet Karo
-    </button>
-    <p id="greet-output"></p>
+    <div class="container">
+        <nav>
+            <a href="Index.html">Order</a>
+            <a href="inventory.html">Inventory</a>
+        </nav>
 
-    <form>
-        <!-- Customer Info -->
-        <h3>Customer ki info</h3>
-        <label for="customer-name">Customer ka naam:</label>
-        <br>
-        <input id="customer-name" name="customer-name" type="text" placeholder="jaise: Ali Ahmed">
-        <br><br>
+        <header>
+            <h1>Seller Manager</h1>
+            <h2>Naya Order Add Karo</h2>
+        </header>
 
-        <label for="customer-phone">Phone Number:</label>
-        <br>
-        <input id="customer-phone" name="customer-phone" type="text" placeholder="03XX-XXXXXX">
-        <br><br>
+        <div id="message-box" class="message">
+            Seller Manager mein khush amdeed!
+        </div>
 
-        <!-- Order Info -->
-        <h3>Order ki Info</h3>
-        <label for="product">Product:</label>
-        <br>
-        <select id="product" name="product">
-            <option value="">--Product chuno --</option>
-            <option value="shirt">shirt</option>
-            <option value="shoes">shoes</option>
-            <option value="bag">bag</option>
-        </select>
-        <br><br>
+        <section class="demo-section" aria-label="Greeting demo">
+            <h3>JS Demo</h3>
+            <div class="flex">
+                <input type="text" id="demo-customer-name" placeholder="Customer ka naam likho">
+                <button id="greet-btn" class="btn-primary" type="button">Greet Karo</button>
+            </div>
+            <p id="greet-output" class="muted" aria-live="polite"></p>
+        </section>
 
-        <label for="quantity">Quantity:</label>
-        <br>
-        <input id="quantity" name="quantity" type="number" placeholder="1" min="1">
-        <br><br>
+        <section class="two-col">
+            <form id="order-form" novalidate>
+                <h3>Customer ki info</h3>
+                <div>
+                    <label for="customer-name">Customer ka naam:</label>
+                    <input id="customer-name" name="customer-name" type="text" placeholder="jaise: Ali Ahmed">
+                </div>
 
-        <label for="price">Price (Rs.):</label>
-        <br>
-        <input id="price" name="price" type="number" placeholder="500">
-        <br><br>
+                <div>
+                    <label for="customer-phone">Phone Number:</label>
+                    <input id="customer-phone" name="customer-phone" type="text" placeholder="03XX-XXXXXX">
+                </div>
 
-        <!-- Order Status -->
-        <label for="status">Order Status:</label>
-        <br>
-        <select id="status" name="status">
-            <option value="pending">pending</option>
-            <option value="confirmed">confirmed</option>
-            <option value="shipped">shipped</option>
-            <option value="delivered">delivered</option>
-        </select>
-        <br><br>
+                <h3>Order ki Info</h3>
+                <div>
+                    <label for="product">Product:</label>
+                    <select id="product" name="product">
+                        <option value="">--Product chuno--</option>
+                        <option value="shirt">Shirt</option>
+                        <option value="shoes">Shoes</option>
+                        <option value="bag">Bag</option>
+                    </select>
+                </div>
 
-        <!-- Notes -->
-        <label for="notes">Notes (optional):</label>
-        <br>
-        <textarea id="notes" name="notes" placeholder="Koi special instruction..." rows="3" cols="40"></textarea>
-        <br><br>
+                <div>
+                    <label for="quantity">Quantity:</label>
+                    <input id="quantity" name="quantity" type="number" placeholder="1" min="1">
+                </div>
 
-        <div id="from-output"></div>
+                <div>
+                    <label for="price">Price (Rs.):</label>
+                    <input id="price" name="price" type="number" placeholder="500" min="1">
+                </div>
 
-        <button type="submit">Order save karo</button>
-        <button type="reset">Clear karo</button>
-    </form>
-    <nav>
-    <a href="Index.html">Order</a> |
-    <a href="inventory.html">Inventory</a>
-</nav>
-<script src="script.js"></script>
-</div>
+                <div>
+                    <label for="status">Order Status:</label>
+                    <select id="status" name="status">
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="notes">Notes (optional):</label>
+                    <textarea id="notes" name="notes" placeholder="Koi special instruction..." rows="3"></textarea>
+                </div>
+
+                <div id="form-output" class="message" role="status" aria-live="polite"></div>
+
+                <div class="flex">
+                    <button type="submit">Order save karo</button>
+                    <button type="reset">Clear karo</button>
+                </div>
+            </form>
+
+            <aside id="whatsapp-output" class="preview-card">
+                <h3>WhatsApp Message Ready</h3>
+                <div class="message-divider"></div>
+                <p id="preview-placeholder" class="muted">Complete the form to generate a WhatsApp-ready message.</p>
+                <pre id="message-text" hidden></pre>
+                <div class="message-divider"></div>
+                <button id="copy-btn" class="btn-primary" type="button">Copy karo</button>
+            </aside>
+        </section>
+
+        <section class="orders-section">
+            <div class="table-header">
+                <h2>Orders</h2>
+                <div class="table-controls">
+                    <input type="text" id="search-input" placeholder="Customer ya product dhundho..." class="search-box">
+                    <span id="order-count" class="badge">0 orders</span>
+                </div>
+            </div>
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                        <th>City</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="Orders-body"></tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>

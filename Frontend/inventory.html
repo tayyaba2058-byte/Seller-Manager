@@ -32,7 +32,7 @@
                     <th>Action</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="productTableBody">
                 <tr>
                     <td>Shirt</td>
                     <td>15</td>
@@ -58,13 +58,14 @@
                     <td>Dupatta</td>
                     <td>3</td>
                     <td>350</td>
-                    <td class="status-available">Available</td>                    <td><button type="button">Delete</button></td>
+                    <td class="status-available">Available</td>
+                    <td><button type="button">Delete</button></td>
                 </tr>
                 <tr>
                     <td>Kurta</td>
                     <td>0</td>
                     <td>900</td>
-                    <td class="status-outofstock">Out of Stock</td> 
+                    <td class="status-outofstock">Out of Stock</td>
                     <td><button type="button">Delete</button></td>
                 </tr>
             </tbody>
@@ -118,10 +119,22 @@
                 <button type="reset">Clear Form</button>
             </div>
             <br>
+            <div class="form-container">
+                <h3>Stock Checker</h3>
+                <label for="check-product">Product ka Naam:</label>
+                <input type="text" id="check-product" placeholder="Jaise: Shirt">
+                <br>
+                <label for="stock-number">Stock Number:</label>
+                <input type="number" id="stock-number" placeholder="0" min="0">
+                <br><br>
+                <button type="button" id="check-btn" class="btn-primary">
+                    Check Karo
+                </button>
+                <div id="stock-output"></div>
+            </div>
         </form>
+        <a href="Index.html">Main Page</a>
     </section>
+    <script src="inventory.js"></script>
 </body>
 </html>
-
-
-<a href="Index.html">Main Page</a>
