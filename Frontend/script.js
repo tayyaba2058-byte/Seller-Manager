@@ -94,6 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const product = orderForm.querySelector('select[name="product"]')?.value || '';
             const quantity = Number(orderForm.querySelector('input[name="quantity"]')?.value || 0);
             const price = Number(orderForm.querySelector('input[name="price"]')?.value || 0);
+            const city = orderForm.querySelector('input[name="city"]')?.value.trim() || 'Unspecified';
             const status = orderForm.querySelector('select[name="status"]')?.value || 'pending';
             const notes = orderForm.querySelector('textarea[name="notes"]')?.value.trim() || 'No notes';
 
@@ -131,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 quantity,
                 price,
                 status,
-                city: 'Unspecified'
+                city: city ||'Unspecified'
             };
 
             orders.unshift(newOrder);
