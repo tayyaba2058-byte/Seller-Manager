@@ -1,4 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
+    let products=[
+        { name: "Shirt", stock: 10, price: 500 },
+        { name: "Shoes", stock: 5, price: 1200 },
+        { name: "Bag", stock: 0, price: 800 }
+    ];
     const addProductForm = document.querySelector("#addProductForm");
     const productNameInput = document.querySelector("#productName");
     const stockQuantityInput = document.querySelector("#stockQuantity");

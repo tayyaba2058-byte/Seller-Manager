@@ -1,4 +1,31 @@
 document.addEventListener('DOMContentLoaded', () => {
+    let products = [
+        { 
+            name: 'Shirt',
+            stock: 10,
+            price: 500
+        },
+        { 
+            name: 'Shoes', 
+            stock: 5, 
+            price: 1200 
+        },
+        { 
+            name: 'Bag', 
+            stock: 0, 
+            price: 800 
+        },
+        { 
+            name: 'Watch', 
+            stock: 5, 
+            price: 20000 
+        },
+        {
+            name: 'perfume',
+            stock: 20,
+            price: 4500
+        }
+    ];
     const messageBox = document.getElementById('message-box');
     const greetBtn = document.getElementById('greet-btn');
     const greetOutput = document.getElementById('greet-output');
