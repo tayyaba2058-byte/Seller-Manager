@@ -1,9 +1,21 @@
 document.addEventListener("DOMContentLoaded", () => {
-    let products=[
-        { name: "Shirt", stock: 10, price: 500 },
-        { name: "Shoes", stock: 5, price: 1200 },
-        { name: "Bag", stock: 0, price: 800 }
+
+    // ================================
+    // 1. Products Data
+    // ================================
+
+    let products = [
+        { name: "Shirt",   stock: 15, price: 500,  category: "clothing" },
+        { name: "Shoes",   stock: 0,  price: 1200, category: "footwear" },
+        { name: "Bag",     stock: 8,  price: 800,  category: "accessories" },
+        { name: "Dupatta", stock: 3,  price: 350,  category: "clothing" },
+        { name: "Kurta",   stock: 0,  price: 900,  category: "clothing" }
     ];
+
+    // ================================
+    // 2. Elements Dhundho
+    // ================================
+
     const addProductForm = document.querySelector("#addProductForm");
     const productNameInput = document.querySelector("#productName");
     const stockQuantityInput = document.querySelector("#stockQuantity");
@@ -14,6 +26,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const stockOutput = document.querySelector("#stock-output");
     const checkProductInput = document.querySelector("#check-product");
     const stockInput = document.querySelector("#stock-number");
+
+    if (!addProductForm || !productTableBody || !checkBtn ||
+        !stockOutput || !checkProductInput || !stockInput) {
+        console.error("Inventory script: required elements missing.");
+        return;
+    }
+
+    // ================================
+    // 3. Helper Functions
+    // ================================
 
     const showMessage = (message, className) => {
         stockOutput.style.display = "block";
@@ -31,38 +53,84 @@ document.addEventListener("DOMContentLoaded", () => {
         return { text: "Available", className: "status-available" };
     };
 
-    const createRow = ({ name, stock, price }) => {
-        const { text, className } = getStatus(stock);
-        const row = document.createElement("tr");
-        row.innerHTML = `
-            <td>${name}</td>
-            <td>${stock}</td>
-            <td>${price.toFixed(2)}</td>
-            <td class="${className}">${text}</td>
-            <td><button type="button" class="delete-button">Delete</button></td>
-        `;
-        return row;
-    };
+    // ================================
+    // 4. Render Inventory
+    // ================================
 
-    const addDeleteHandler = (row) => {
-        const button = row.querySelector(".delete-button");
-        if (button) {
-            button.addEventListener("click", () => row.remove());
+    function renderInventory() {
+        if (!productTableBody) return;
+
+        productTableBody.innerHTML = "";
+
+        if (products.length === 0) {
+            productTableBody.innerHTML = `
+                <tr>
+                    <td colspan="5"
+                        style="text-align:center;
+                               padding:30px;
+                               color:#999;">
+                        Koi product nahi hai
+                    </td>
+                </tr>
+            `;
+            return;
         }
-    };
 
-    const findProductRow = (productName) => {
-        const normalized = productName.toLowerCase();
-        return Array.from(productTableBody.querySelectorAll("tr")).find((row) => {
-            const cell = row.querySelector("td");
-            return cell && cell.textContent.trim().toLowerCase() === normalized;
-        });
-    };
-
-    if (!addProductForm || !productTableBody || !checkBtn || !stockOutput || !checkProductInput || !stockInput) {
-        console.error("Inventory script: required elements are missing.");
-        return;
+        for (let product of products) {
+            const { text, className } = getStatus(product.stock);
+            const row = `
+                <tr>
+                    <td>${product.name}</td>
+                    <td>${product.stock}</td>
+                    <td>Rs. ${product.price.toLocaleString()}</td>
+                    <td class="${className}">${text}</td>
+                    <td>
+                        <button type="button"
+                                class="btn-danger"
+                                onclick="deleteProduct('${product.name}')">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            `;
+            productTableBody.innerHTML += row;
+        }
     }
+
+    // ================================
+    // 5. Delete Product
+    // ================================
+
+    window.deleteProduct = function(name) {
+        products = products.filter(function(p) {
+            return p.name !== name;
+        });
+        renderInventory();
+        updateInventoryStats();
+    };
+
+    // ================================
+    // 6. Inventory Stats Update
+    // ================================
+
+    function updateInventoryStats() {
+        let totalEl = document.querySelector("#total-products");
+        let availableEl = document.querySelector("#available-count");
+        let outEl = document.querySelector("#outofstock-count");
+        let lowEl = document.querySelector("#lowstock-count");
+
+        if (totalEl) totalEl.textContent = products.length;
+        if (availableEl) availableEl.textContent =
+            products.filter(p => p.stock > 5).length;
+        if (outEl) outEl.textContent =
+            products.filter(p => p.stock === 0).length;
+        if (lowEl) lowEl.textContent =
+            products.filter(p => p.stock > 0 && p.stock <= 5).length;
+    }
+
+    // ================================
+    // 7. Add Product Form
+    // ================================
 
     addProductForm.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -73,28 +141,38 @@ document.addEventListener("DOMContentLoaded", () => {
         const category = categoryInput.value;
 
         if (!name) {
-            alert("Product name is required.");
+            alert("Product ka naam zaroori hai!");
             return;
         }
         if (Number.isNaN(stock) || stock < 0) {
-            alert("Enter a valid stock quantity.");
+            alert("Sahi stock quantity daalo!");
             return;
         }
         if (Number.isNaN(price) || price < 0) {
-            alert("Enter a valid price.");
+            alert("Sahi price daalo!");
             return;
         }
         if (!category) {
-            alert("Please select a category.");
+            alert("Category chunna zaroori hai!");
             return;
         }
 
-        const newRow = createRow({ name, stock, price });
-        productTableBody.appendChild(newRow);
-        addDeleteHandler(newRow);
+        products.push({
+            name: name,
+            stock: stock,
+            price: price,
+            category: category
+        });
+
+        renderInventory();
+        updateInventoryStats();
         addProductForm.reset();
-        showMessage(`${name} added to inventory.`, "stock-high");
+        showMessage(`${name} inventory mein add ho gaya!`, "stock-high");
     });
+
+    // ================================
+    // 8. Stock Checker
+    // ================================
 
     checkBtn.addEventListener("click", () => {
         const productName = checkProductInput.value.trim();
@@ -105,21 +183,37 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const row = findProductRow(productName);
-        if (row) {
-            const stockValue = parseInt(row.querySelectorAll("td")[1].textContent, 10);
-            if (stockValue === 0) {
-                showMessage(`${productName} - Out of stock`, "stock-out");
-            } else if (stockValue <= 5) {
-                showMessage(`${productName} - Low Stock (${stockValue} available)`, "stock-out");
+        // Pehle products array mein dhundho
+        const found = products.find(function(p) {
+            return p.name.toLowerCase() === productName.toLowerCase();
+        });
+
+        if (found) {
+            if (found.stock === 0) {
+                showMessage(
+                    `❌ ${found.name} — Out of Stock`,
+                    "stock-out"
+                );
+            } else if (found.stock <= 5) {
+                showMessage(
+                    `⚠️ ${found.name} — Low Stock (${found.stock} bacha hai)`,
+                    "stock-out"
+                );
             } else {
-                showMessage(`${productName} - In stock (${stockValue} available)`, "stock-high");
+                showMessage(
+                    `✅ ${found.name} — In Stock (${found.stock} available)`,
+                    "stock-high"
+                );
             }
             return;
         }
 
+        // Array mein nahi mila — stock number se check karo
         if (stockText === "") {
-            showMessage("Product not found. Add the product before checking stock.", "stock-out");
+            showMessage(
+                "Product nahi mila — pehle inventory mein add karo!",
+                "stock-out"
+            );
             return;
         }
 
@@ -130,13 +224,28 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (stockNumber === 0) {
-            showMessage(`${productName} - Out of stock`, "stock-out");
+            showMessage(
+                `❌ ${productName} — Out of Stock`,
+                "stock-out"
+            );
         } else if (stockNumber <= 5) {
-            showMessage(`${productName} - Low Stock (${stockNumber} available)`, "stock-out");
+            showMessage(
+                `⚠️ ${productName} — Low Stock (${stockNumber} bacha hai)`,
+                "stock-out"
+            );
         } else {
-            showMessage(`${productName} - In stock (${stockNumber} available)`, "stock-high");
+            showMessage(
+                `✅ ${productName} — In Stock (${stockNumber} available)`,
+                "stock-high"
+            );
         }
     });
 
-    productTableBody.querySelectorAll("tr").forEach(addDeleteHandler);
-});
+    // ================================
+    // 9. Page Load Pe Chalao
+    // ================================
+
+    renderInventory();
+    updateInventoryStats();
+
+}); // DOMContentLoaded end
