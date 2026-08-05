@@ -3,27 +3,38 @@ document.addEventListener('DOMContentLoaded', () => {
         { 
             name: 'Shirt',
             stock: 10,
-            price: 500
+            price: 500,
+            category: 'Clothing'
         },
         { 
             name: 'Shoes', 
             stock: 5, 
-            price: 1200 
+            price: 1200,
+            category: 'Footwear'
         },
         { 
             name: 'Bag', 
             stock: 0, 
-            price: 800 
+            price: 800,
+            category: 'Accessories'
         },
         { 
             name: 'Watch', 
             stock: 5, 
-            price: 20000 
+            price: 20000,
+            category: 'Accessories'
         },
         {
             name: 'perfume',
             stock: 20,
-            price: 4500
+            price: 4500,
+            category: 'Accessories'
+        },
+        {
+            name: 'Sunglasses',
+            stock: 15,
+            price: 3500,
+            category: 'Accessories'
         }
     ];
     const messageBox = document.getElementById('message-box');
@@ -268,7 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (searchInput) {
         searchInput.addEventListener('input', (event) => {
             renderOrders(event.target.value);
-        });
+        })
     }
 
     renderOrders();

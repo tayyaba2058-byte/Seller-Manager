@@ -275,3 +275,8 @@ stock-checker-section {
   background-color: var(--primary-700);
   transform: translateY(-1px);
 }
+.status-lowstock {
+  color: #ff7e00;
+  font-weight: bold;
+
+}
